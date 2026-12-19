@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chartlie-vlm-4b"
+version = "1.0.0"
+description = "Paired visual-chart deception, axis-tampering, and visual prompt-injection auditor on Qwen3.5-4B."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "pyarrow>=15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+train = [
+    "adaption>=0.21.0",
+    "huggingface_hub>=0.25",
+]
+eval = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=5.27",
+    "peft>=0.12",
+    "accelerate>=0.33",
+    "huggingface_hub>=0.25",
+    "qwen-vl-utils>=0.0.8",
+]
+all = [
+    "pytest>=8.0",
+    "adaption>=0.21.0",
+    "huggingface_hub>=0.25",
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=5.27",
+    "peft>=0.12",
+    "accelerate>=0.33",
+    "qwen-vl-utils>=0.0.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

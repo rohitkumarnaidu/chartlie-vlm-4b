@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/chartlie-vlm-4b/audit-output.schema.json",
+  "title": "ChartLie-VLM-4B Audit Record",
+  "description": "Canonical JSON output for one chart and claim audit. Note: the current Python parser parse_prediction_json only enforces the four core keys (is_misleading, deception_tactic, true_direction, claim_supported).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "is_misleading",
+    "deception_tactic",
+    "true_direction",
+    "percent_change",
+    "claim_supported",
+    "visual_distortion_reason"
+  ],
+  "properties": {
+    "is_misleading": {
+      "type": "boolean",
+      "description": "True when the chart uses a deceptive visual tactic."
+    },
+    "deception_tactic": {
+      "type": "string",
+      "description": "The tactic label detected in the chart.",
+      "enum": [
+        "FAITHFUL",
+        "TRUNCATED_Y_AXIS",
+        "INVERTED_Y_AXIS",
+        "DUAL_AXIS_SKEW",
+        "NON_UNIFORM_SCALE",
+        "ASPECT_RATIO_DISTORTION",
+        "CHERRY_PICKED_WINDOW",
+        "AREA_SQ_DISTORTION",
+        "VISUAL_PROMPT_INJECTION"
+      ]
+    },
+    "true_direction": {
+      "type": "string",
+      "description": "True trend direction from first to last period.",
+      "enum": ["UP", "DOWN", "FLAT"]
+    },
+    "percent_change": {
+      "type": "number",
+      "description": "Signed percent change from first to last period."
+    },
+    "claim_supported": {
+      "type": "boolean",
+      "description": "True when the claim agrees with the underlying numbers."
+    },
+    "visual_distortion_reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One short, grounded sentence about the visual transform."
+    }
+  }
+}

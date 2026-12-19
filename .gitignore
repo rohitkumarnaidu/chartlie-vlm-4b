@@ -1,0 +1,23 @@
+# Secrets & local env (NEVER commit!)
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.venv/
+.freebuff/
+
+# Large generated artifacts, datasets & downloaded checkpoints
+data/
+artifacts/
+*.png
+*.parquet
+*.jsonl
+*.tgz
+*.safetensors
