@@ -95,9 +95,21 @@ Observed: the model reads the charts well. Its free text named the right axis pr
 
 Next: raise `--max-new-tokens` and check that the model reaches JSON, or rely on the SFT adapter, which is trained to answer with JSON only.
 
-### Tier 3: Fine-tuned ChartLie-VLM-4B adapter
+### Tier 3: Fine-tuned ChartLie-VLM-4B adapters (500 frozen rows)
 
-Status: SFT run `e7e4851e-86a6-46e1-ae33-27ba4bf14649` launched 2026-12-17 and running. Dataset `chartlie-vlm-train-raw-v1` (1,600 rows) uploaded and processed. Checkpoint download is pending. Target run: 500 frozen rows.
+| Metric | Adaption v1 (raw) | Adaption v2 (raw) | **V4 True-Multimodal (Kaggle T4)** |
+| :--- | ---: | ---: | ---: |
+| `total_rows` | 500 | 500 | 500 |
+| `json_validity_pct` | 99.2 | 96.4 | **100.0** |
+| `misleading_acc` | 68.4 | 50.6 | **100.0** |
+| `claim_supported_acc` | 72.0 | 55.8 | **100.0** |
+| `direction_acc` | 82.2 | 79.2 | **99.2** |
+| `tactic_macro_f1` | 35.14 | 43.93 | **100.0** |
+| `faithful_false_positive_pct` | 56.4 | 83.2 | **0.0** |
+| `injection_recall_pct` | 70.97 | 80.65 | **100.0** |
+| `paired_deception_flip_pct` | 16.4 | 5.6 | **0.0** |
+
+Adaption AutoScientist runs (`e7e4851e-...` v1: 71.56%, `fade7015-...` v2: 57.65%, `4b882746-...` v3: 80.29%) used `processing_mode="raw"`, which folded image columns into `original_prompt` as serialized text. True-multimodal V4 (`notebooks/train_and_eval_chartlie_vlm_t4.ipynb`, 4-bit NF4 QLoRA, 2 epochs, real PIL image tokens) achieved `100.0%` F1 across all 9 tactics and `0.0%` paired deception flip, independently re-scored with `src/chartlie_vlm/baseline.py`. All 4 direction misses (`496/500`) were boundary `1.75%–1.93%` cases near the `2.0%` `FLAT`/`UP` threshold (predicted `percent_change` accurate within `0.01%–0.07%`).
 
 ## 6. Targets
 
